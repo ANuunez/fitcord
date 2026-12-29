@@ -1,48 +1,51 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FitCord — Compressor de Ficheiros para Discord</title>
+  <title>FitCord — File Compressor for Discord</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="container">
+    <div class="top-bar">
+      <select id="langSelect" class="lang-select" aria-label="Language"></select>
+    </div>
+
     <header>
       <div class="logo">
         <span class="badge">FitCord</span>
-        <h1>Faz qualquer ficheiro caber no Discord</h1>
+        <h1 data-i18n="h1">Fit any file into Discord</h1>
       </div>
-      <p class="subtitle">
-        Comprime clips, imagens, áudio ou divide ficheiros grandes diretamente no teu browser. Nada sai do teu PC.
+      <p class="subtitle" data-i18n="sub">
+        Compress clips, images, audio, or split large files right in your browser. Nothing leaves your PC.
       </p>
     </header>
 
     <nav class="tabs" role="tablist">
-      <button class="tab active" data-tab="compress" type="button">Comprimir / Ajustar</button>
-      <button class="tab" data-tab="merge" type="button">Juntar Partes (.part)</button>
+      <button class="tab active" data-tab="compress" type="button" data-i18n="tabC">Compress / Fit</button>
+      <button class="tab" data-tab="merge" type="button" data-i18n="tabM">Merge Parts (.part)</button>
     </nav>
 
-    <!-- SEPARADOR: COMPRIMIR -->
     <main id="tab-compress" class="panel active">
       <section class="presets">
-        <label class="section-label">Limite máximo de saída</label>
+        <label class="section-label" data-i18n="lblMax">Maximum output size</label>
         <div class="preset-grid">
           <button class="preset active" data-mb="10" type="button">
             <strong>10 MB</strong>
-            <span>Discord Grátis</span>
+            <span data-i18n="pDisc">Discord Free</span>
           </button>
           <button class="preset" data-mb="25" type="button">
             <strong>25 MB</strong>
-            <span>Email / Geral</span>
+            <span data-i18n="pMail">Email / General</span>
           </button>
           <button class="preset" data-mb="50" type="button">
             <strong>50 MB</strong>
-            <span>Nitro Basic</span>
+            <span data-i18n="pNitro">Nitro Basic</span>
           </button>
           <div class="preset custom-preset">
-            <input id="customMb" type="number" min="1" max="500" step="1" placeholder="Outro (MB)" />
-            <span>Personalizado</span>
+            <input id="customMb" type="number" min="1" max="500" step="1" placeholder="Other (MB)" data-i18n-ph="pPh" />
+            <span data-i18n="pCust">Custom</span>
           </div>
         </div>
       </section>
@@ -50,39 +53,39 @@
       <div id="dropzone" class="dropzone" tabindex="0">
         <input id="fileInput" type="file" hidden />
         <div class="drop-icon">📁</div>
-        <p class="drop-title">Arrasta um ficheiro para aqui ou <span>clica para escolher</span></p>
-        <p class="drop-hint">Vídeos (MP4, WebM, MOV) • Imagens (PNG, JPG, WebP) • Áudio • PDFs e outros</p>
+        <p class="drop-title"><span data-i18n="dPre">Drop a file here or </span><span class="drop-action" data-i18n="dAct">click to choose</span></p>
+        <p class="drop-hint" data-i18n="dHint">Videos (MP4, WebM, MOV) • Images (PNG, JPG, WebP) • Audio • PDFs &amp; more</p>
       </div>
 
       <section id="fileCard" class="card hidden">
         <div class="file-meta">
           <div>
-            <h2 id="fileName">ficheiro.mp4</h2>
-            <p id="fileDetails">Tipo • Tamanho</p>
+            <h2 id="fileName">file.mp4</h2>
+            <p id="fileDetails">-</p>
           </div>
-          <button id="clearBtn" class="btn-ghost" type="button">Trocar</button>
+          <button id="clearBtn" class="btn-ghost" type="button" data-i18n="bChange">Change</button>
         </div>
 
         <div id="imageOptions" class="extra-options hidden">
-          <label for="imageFormat">Formato de imagem:</label>
+          <label for="imageFormat" data-i18n="imgLbl">Image format:</label>
           <select id="imageFormat">
-            <option value="image/webp" selected>WebP (menor tamanho)</option>
-            <option value="image/jpeg">JPEG (máxima compatibilidade)</option>
+            <option value="image/webp" selected data-i18n="imgWebp">WebP (smallest size)</option>
+            <option value="image/jpeg" data-i18n="imgJpg">JPEG (best compatibility)</option>
           </select>
         </div>
 
-        <p id="videoNote" class="info-note hidden">
-          A compressão de vídeo corre em tempo real no teu browser (um clip de 30s demora cerca de 30s). Mantém este separador aberto durante o processo.
+        <p id="videoNote" class="info-note hidden" data-i18n="vNote">
+          Video compression runs in real time in your browser (a 30s clip takes ~30s). Keep this tab open.
         </p>
 
         <div class="actions">
-          <button id="processBtn" class="btn-primary" type="button">Comprimir agora</button>
-          <button id="cancelBtn" class="btn-danger hidden" type="button">Cancelar</button>
+          <button id="processBtn" class="btn-primary" type="button" data-i18n="bComp">Compress now</button>
+          <button id="cancelBtn" class="btn-danger hidden" type="button" data-i18n="bCancel">Cancel</button>
         </div>
 
         <div id="progressWrap" class="progress-wrap hidden">
           <div class="progress-header">
-            <span id="progressText">A processar...</span>
+            <span id="progressText" data-i18n="progDef">Processing...</span>
             <span id="progressPct">0%</span>
           </div>
           <div class="progress-bar">
@@ -93,20 +96,20 @@
 
       <section id="resultCard" class="card result-card hidden">
         <div class="result-header">
-          <span class="status-pill" id="resultBadge">Pronto</span>
+          <span class="status-pill" id="resultBadge">Ready</span>
           <p id="resultSummary"></p>
         </div>
         <div class="stats-row">
           <div class="stat">
-            <span>Original</span>
+            <span data-i18n="sOrig">Original</span>
             <strong id="origSize">-</strong>
           </div>
           <div class="stat">
-            <span>Resultado</span>
+            <span data-i18n="sRes">Result</span>
             <strong id="newSize">-</strong>
           </div>
           <div class="stat">
-            <span>Poupança</span>
+            <span data-i18n="sSave">Saved</span>
             <strong id="savedPct">-</strong>
           </div>
         </div>
@@ -114,30 +117,30 @@
       </section>
     </main>
 
-    <!-- SEPARADOR: JUNTAR PARTES -->
     <main id="tab-merge" class="panel">
       <div id="mergeDropzone" class="dropzone" tabindex="0">
         <input id="mergeInput" type="file" multiple hidden />
         <div class="drop-icon">🧩</div>
-        <p class="drop-title">Arrasta todas as partes (<code>.part001</code>, <code>.part002</code>...) ou <span>clica para selecionar</span></p>
-        <p class="drop-hint">O FitCord ordena e reconstrói automaticamente o ficheiro original sem perda de dados.</p>
+        <p class="drop-title"><span data-i18n="mPre">Drop all parts (.part001, .part002...) or </span><span class="drop-action" data-i18n="mAct">click to select</span></p>
+        <p class="drop-hint" data-i18n="mHint">FitCord sorts and rebuilds the original file with no data loss.</p>
       </div>
 
       <section id="mergeCard" class="card hidden">
-        <h2 id="mergeTitle">Partes selecionadas</h2>
+        <h2 id="mergeTitle">-</h2>
         <ul id="mergeList" class="part-list"></ul>
         <div class="actions">
-          <button id="mergeBtn" class="btn-primary" type="button">Juntar e descarregar ficheiro</button>
-          <button id="mergeClearBtn" class="btn-ghost" type="button">Limpar</button>
+          <button id="mergeBtn" class="btn-primary" type="button" data-i18n="mBtn">Merge and download file</button>
+          <button id="mergeClearBtn" class="btn-ghost" type="button" data-i18n="bClear">Clear</button>
         </div>
       </section>
     </main>
 
     <footer>
-      <p>100% open-source e processado localmente no teu dispositivo.</p>
+      <p data-i18n="foot">100% open-source and processed locally on your device.</p>
     </footer>
   </div>
 
+  <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
