@@ -24,12 +24,34 @@ body {
   color: var(--text);
   line-height: 1.5;
   min-height: 100vh;
-  padding: 2rem 1rem;
+  padding: 1.25rem 1rem 2rem;
 }
 
 .container {
   max-width: 720px;
   margin: 0 auto;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.75rem;
+}
+
+.lang-select {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.lang-select:hover,
+.lang-select:focus {
+  border-color: var(--accent);
 }
 
 header {
@@ -197,7 +219,7 @@ h1 {
   margin-bottom: 0.35rem;
 }
 
-.drop-title span {
+.drop-title .drop-action {
   color: #8ea1e1;
   text-decoration: underline;
 }
@@ -256,7 +278,7 @@ h1 {
   margin-top: 1rem;
   padding: 0.75rem;
   background: rgba(88, 101, 242, 0.12);
-  border-left: 3px solid var(--accent);
+  border-inline-start: 3px solid var(--accent);
   border-radius: 6px;
   font-size: 0.85rem;
   color: var(--muted);
@@ -408,6 +430,7 @@ button {
   font-size: 0.88rem;
   display: flex;
   justify-content: space-between;
+  gap: 0.5rem;
 }
 
 footer {
